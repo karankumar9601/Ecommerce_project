@@ -6,9 +6,6 @@ const product = require("../../Model/itemsModel")
 const createOrder = async (req, res) => {
   try {
     const { items, shippingAddress, paymentMethod } = req.body;
-    console.log(req.body);
-
-
     if (items.length === 0) {
       return res.status(400).json({
         success: false,
@@ -125,7 +122,7 @@ const createOrder = async (req, res) => {
 const getOrder = async (req, res) => {
   try {
     const result = await orderSchema.find({ user: req.user });
-    if (!result) {
+    if (result.length===0) {
       return res.status(404).json({
         success: false,
         message: "Your Order is an Empty"
@@ -147,6 +144,20 @@ const getOrder = async (req, res) => {
 
 const getSingleOrder = async (req, res) => {
   try {
+    const {id}=req.params;
+    const result=await orderSchema.findById(id);
+    if (!result) {
+      return res.status(404).json({
+        success:false,
+        message:"Order not found"
+      })
+    }
+    return res.status(200).json({
+      success:true,
+      message:"Fetch User Order",
+      data:result
+    })
+
 
   } catch (error) {
     res.status(500).json({
@@ -158,7 +169,7 @@ const getSingleOrder = async (req, res) => {
 
 const updateOrderStause = async (req, res) => {
   try {
-
+     
   } catch (error) {
     res.status(500).json({
       success: false,
